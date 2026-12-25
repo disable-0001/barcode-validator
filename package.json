@@ -1,0 +1,12 @@
+{
+  "name": "barcode-validator",
+  "version": "1.0.0",
+  "description": "Check UPC, EAN, GTIN and ISBN barcodes in bulk: check digit, lost zeros, UPC-E, GS1 prefix and duplicates.",
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://barcodes.gg/tools/check-digit-calculator",
+  "repository": { "type": "git", "url": "https://github.com/disable-0001/barcode-validator" },
+  "keywords": ["barcode", "upc", "ean", "gtin", "isbn", "check-digit", "validator", "gs1"],
+  "scripts": { "start": "node main.js", "test": "node --test" },
+  "dependencies": { "apify": "^3.4.0" }
+}

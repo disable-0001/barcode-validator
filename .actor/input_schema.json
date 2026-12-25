@@ -1,0 +1,26 @@
+{
+  "title": "Barcode Validator input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "barcodes": {
+      "title": "Barcodes",
+      "type": "array",
+      "description": "UPC-A, UPC-E, EAN-8, EAN-13, GTIN-14 or ISBN-13. Spaces and hyphens are no problem.",
+      "editor": "stringList",
+      "prefill": ["036000291452", "36000291452", "4006381333931", "4006381333932", "04252614"]
+    },
+    "text": {
+      "title": "Or paste a column",
+      "type": "string",
+      "description": "Paste a column from Excel or Google Sheets, one barcode on each line.",
+      "editor": "textarea"
+    },
+    "onlyProblems": {
+      "title": "Show only problems",
+      "type": "boolean",
+      "description": "Return only the rows that are invalid, fixed or duplicate.",
+      "default": false
+    }
+  }
+}

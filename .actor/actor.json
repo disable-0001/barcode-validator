@@ -1,0 +1,24 @@
+{
+  "actorSpecification": 1,
+  "name": "barcode-validator",
+  "title": "Barcode Validator: UPC, EAN & GTIN Check (Bulk)",
+  "description": "Check a list of UPC, EAN, GTIN and ISBN barcodes. Finds wrong check digits, puts back the zeros that Excel removed, expands UPC-E, shows the GS1 office and marks duplicates.",
+  "version": "1.0",
+  "buildTag": "latest",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": {
+      "actorSpecification": 1,
+      "views": {
+        "overview": {
+          "title": "Checked barcodes",
+          "transformation": { "fields": ["row", "input", "status", "type", "barcode", "gtin14", "note", "suggestion", "duplicateOf", "gs1Prefix", "issuedBy", "use"] },
+          "display": { "component": "table" }
+        }
+      }
+    }
+  },
+  "readme": "../ACTOR.md",
+  "dockerfile": "../Dockerfile"
+}
