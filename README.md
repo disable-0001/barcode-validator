@@ -63,6 +63,28 @@ expandUpcE('04252614');     // '042100005264'
 
 Example for `400638133393`: the sum is 89, so the check digit is 1 and the EAN is `4006381333931`.
 
+## Test codes: why does 1234567890123 fail?
+
+The last digit of a GTIN is calculated, not counted. After `123456789012` comes 8, so the valid code is `1234567890128`.
+Many documentation pages and import templates show such a counted code, and a scanner or a product feed refuses it.
+Use the right column in your own examples and tests:
+
+| Common example that fails | Valid code | Documentation sites that show the wrong code |
+|---|---|---:|
+| `1234567890123` | `1234567890128` | 39 |
+| `012345678901` (UPC-A) | `012345678905` | 24 |
+| `7891234567890` | `7891234567895` | 21 |
+| `5901234567890` | `5901234567893` | 19 |
+| `5012345678901` | `5012345678900` | 9 |
+| `8412345678901` | `8412345678905` | 9 |
+| `5701234567890` | `5701234567899` | 8 |
+| `7501234567890` | `7501234567893` | 7 |
+| `8001234567890` | `8001234567897` | 7 |
+| `8712345678901` | `8712345678906` | 7 |
+
+A valid check digit does not make a code free to use: do not print one of these codes on a product.
+The counts come from the study [Invalid example barcodes in public documentation](https://barcodes.gg/research/invalid-barcode-examples-2026) (October 2026, 361 sites).
+
 ## Store codes as GTIN-14
 
 A UPC with 12 digits and the same code as an EAN with 13 digits (one zero in front) are one product.
