@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EAN- en UPC-codes herstellen die Excel heeft veranderd</title>
+<meta name="description" content="Plak een kolom met EAN-, UPC- of GTIN-codes. De pagina zet ontbrekende nullen terug, controleert elk controlecijfer en toont codes die door 1,94E+11 verloren zijn.">
+<link rel="canonical" href="https://disable-0001.github.io/barcode-validator/nl/">
+<link rel="alternate" hreflang="en" href="https://disable-0001.github.io/barcode-validator/">
+<link rel="alternate" hreflang="de" href="https://disable-0001.github.io/barcode-validator/de/">
+<link rel="alternate" hreflang="es" href="https://disable-0001.github.io/barcode-validator/es/">
+<link rel="alternate" hreflang="fr" href="https://disable-0001.github.io/barcode-validator/fr/">
+<link rel="alternate" hreflang="it" href="https://disable-0001.github.io/barcode-validator/it/">
+<link rel="alternate" hreflang="nl" href="https://disable-0001.github.io/barcode-validator/nl/">
+<link rel="alternate" hreflang="pl" href="https://disable-0001.github.io/barcode-validator/pl/">
+<link rel="alternate" hreflang="pt" href="https://disable-0001.github.io/barcode-validator/pt/">
+<link rel="alternate" hreflang="x-default" href="https://disable-0001.github.io/barcode-validator/">
+<link rel="stylesheet" href="../style.css">
+<style>#in{height:12rem;font-variant-numeric:tabular-nums}td{font-variant-numeric:tabular-nums}td:nth-child(3){font-weight:600}</style>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"EAN- en UPC-codes herstellen die Excel heeft veranderd","url":"https://disable-0001.github.io/barcode-validator/nl/","description":"Plak een kolom met EAN-, UPC- of GTIN-codes. De pagina zet ontbrekende nullen terug, controleert elk controlecijfer en toont codes die door 1,94E+11 verloren zijn.","inLanguage":"nl","applicationCategory":"BusinessApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"creator":{"@type":"Organization","name":"Barcodes.gg","url":"https://barcodes.gg/"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Waarom verwijdert Excel de nul aan het begin?","acceptedAnswer":{"@type":"Answer","text":"Excel leest de code als een getal, en een getal heeft geen nullen aan het begin. De UPC 036000291452 wordt 36000291452. Het laatste cijfer wordt uit de andere cijfers berekend. Daarom bewijst het of de toegevoegde nul klopt."}},{"@type":"Question","name":"Wat betekent 1,94503E+11?","acceptedAnswer":{"@type":"Answer","text":"Met de notatie Standaard toont Excel zo een getal met meer dan 11 cijfers. In het Excel-bestand staat het volledige getal vaak nog: klik op de cel en kijk in de formulebalk. Zie je daar alle cijfers, kies dan de notatie Getal met 0 decimalen en kopieer de kolom opnieuw."}},{"@type":"Question","name":"Kan ik de code terughalen uit een CSV met 1,94503E+11?","acceptedAnswer":{"@type":"Answer","text":"Nee. Het bestand bevat alleen de eerste zes cijfers, en veel producten hebben dezelfde. Exporteer de lijst opnieuw uit de bron of scan de producten."}},{"@type":"Question","name":"Welke formule zet de nullen terug in Excel?","acceptedAnswer":{"@type":"Answer","text":"=TEKST(A1;\"0000000000000\") schrijft een EAN met 13 cijfers. Gebruik 12 nullen voor een UPC. De formule vult elk kort getal aan, ook een fout getal. Controleer daarna dus het laatste cijfer."}},{"@type":"Question","name":"Hoe voorkom ik dat Excel de codes verandert?","acceptedAnswer":{"@type":"Answer","text":"Open het CSV-bestand niet met een dubbelklik. Importeer het via Gegevens, Van tekst/CSV en zet de kolom op Tekst. Microsoft 365 en Excel 2024 hebben ook een instelling die nullen aan het begin bewaart."}},{"@type":"Question","name":"Betekent een geldige code dat het product bestaat?","acceptedAnswer":{"@type":"Answer","text":"Nee. De controle bewijst alleen dat de cijfers bij elkaar passen. Zoek de code in een database op om het product te zien."}}]}]</script>
+</head>
+<body>
+<nav><a href=".././" lang="en" hreflang="en">English</a> <a href="../de/" lang="de" hreflang="de">Deutsch</a> <a href="../es/" lang="es" hreflang="es">Español</a> <a href="../fr/" lang="fr" hreflang="fr">Français</a> <a href="../it/" lang="it" hreflang="it">Italiano</a> <b>Nederlands</b> <a href="../pl/" lang="pl" hreflang="pl">Polski</a> <a href="../pt/" lang="pt" hreflang="pt">Português</a></nav>
+<main>
+<h1>Herstel de barcodes die Excel heeft veranderd</h1>
+<p>Plak je kolom. De pagina zet de nullen terug die Excel heeft verwijderd, controleert het laatste cijfer van elke code en toont welke codes je opnieuw uit de bron moet halen. De codes blijven in je browser.</p>
+<form id="f" onsubmit="return false">
+<label class="wide">Barcodes, één per regel<textarea id="in" name="in" spellcheck="false" autocomplete="off">36000291452
+4006381333931
+1.94503E+11
+036000291453
+DD1391-100</textarea></label>
+<label class="wide">Schrijf het resultaat als<select name="size"><option value="">kortste volledige vorm</option><option value="12">UPC, 12 cijfers</option><option value="13">EAN, 13 cijfers</option><option value="14">GTIN, 14 cijfers</option></select></label>
+<button type="button" id="copy">Herstelde kolom kopiëren</button>
+</form>
+<p class="note">Selecteer in Excel eerst de lege kolom en kies de notatie Tekst. Plak daarna het resultaat. Regels zonder geldige code blijven leeg, zodat de rijen nog kloppen.</p>
+<p class="verdict" id="sum" aria-live="polite">1 geldig, 1 hersteld, 3 ongeldig</p>
+<div class="scroll"><table><thead><tr><th>Regel</th><th>Jouw waarde</th><th>Resultaat</th><th>Bevinding</th></tr></thead><tbody id="rows"><tr><td>1</td><td>36000291452</td><td>036000291452</td><td>Hersteld met 1 nul aan het begin</td></tr><tr><td>2</td><td>4006381333931</td><td>4006381333931</td><td>Geldig</td></tr><tr><td>3</td><td>1.94503E+11</td><td></td><td>Er zijn cijfers verloren. Haal deze code opnieuw uit de bron</td></tr><tr><td>4</td><td>036000291453</td><td></td><td>Fout: het laatste cijfer moet 2 zijn, of een ander cijfer klopt niet</td></tr><tr><td>5</td><td>DD1391-100</td><td></td><td>Geen barcode: de waarde bevat andere tekens dan cijfers</td></tr></tbody></table></div>
+<h2>Vragen</h2>
+<h3>Waarom verwijdert Excel de nul aan het begin?</h3>
+<p>Excel leest de code als een getal, en een getal heeft geen nullen aan het begin. De UPC 036000291452 wordt 36000291452. Het laatste cijfer wordt uit de andere cijfers berekend. Daarom bewijst het of de toegevoegde nul klopt.</p>
+<h3>Wat betekent 1,94503E+11?</h3>
+<p>Met de notatie Standaard toont Excel zo een getal met meer dan 11 cijfers. In het Excel-bestand staat het volledige getal vaak nog: klik op de cel en kijk in de formulebalk. Zie je daar alle cijfers, kies dan de notatie Getal met 0 decimalen en kopieer de kolom opnieuw.</p>
+<h3>Kan ik de code terughalen uit een CSV met 1,94503E+11?</h3>
+<p>Nee. Het bestand bevat alleen de eerste zes cijfers, en veel producten hebben dezelfde. Exporteer de lijst opnieuw uit de bron of scan de producten.</p>
+<h3>Welke formule zet de nullen terug in Excel?</h3>
+<p>=TEKST(A1;&quot;0000000000000&quot;) schrijft een EAN met 13 cijfers. Gebruik 12 nullen voor een UPC. De formule vult elk kort getal aan, ook een fout getal. Controleer daarna dus het laatste cijfer.</p>
+<h3>Hoe voorkom ik dat Excel de codes verandert?</h3>
+<p>Open het CSV-bestand niet met een dubbelklik. Importeer het via Gegevens, Van tekst/CSV en zet de kolom op Tekst. Microsoft 365 en Excel 2024 hebben ook een instelling die nullen aan het begin bewaart.</p>
+<h3>Betekent een geldige code dat het product bestaat?</h3>
+<p>Nee. De controle bewijst alleen dat de cijfers bij elkaar passen. Zoek de code in een database op om het product te zien.</p>
+<ul><li><a href="https://support.microsoft.com/nl-nl/office/keeping-leading-zeros-and-large-numbers-1bf7b935-36e1-4985-842f-5dfa51f85fe7">Hulp van Microsoft: voorloopnullen en grote getallen</a></li><li><a href="https://barcodes.gg/">Sneakers zoeken met de barcode (Engels)</a></li><li><a href="https://barcodes.gg/tools/check-digit-calculator">Een ontbrekend controlecijfer berekenen (Engels)</a></li><li><a href="https://barcodes.gg/tools/gtin-converter">UPC, EAN en GTIN omzetten (Engels)</a></li><li><a href="https://disable-0001.github.io/sneaker-box-label-reader/">Wat betekent de barcode op de schoenendoos? (Engels)</a></li></ul>
+</main>
+<footer><p>Gemaakt door <a href="https://barcodes.gg/">Barcodes.gg</a>, een barcodedatabase voor sneakers en streetwear. <a href="https://github.com/disable-0001/barcode-validator">GitHub</a></p></footer>
+<script type="module">
+import { form, list, reason } from "../list.js";
+const t = {"r":{"ok":"Geldig","zeros":"Hersteld met {n} aan het begin","upce":"Geldige korte UPC (UPC-E)","book":"Geldig, een boeknummer (ISBN)","magazine":"Geldig, een tijdschriftnummer (ISSN)","store":"Geldig, maar alleen voor gebruik binnen één winkel","coupon":"Geldig, maar een coupon- of tegoedcode","reserved":"Cijfers kloppen, maar geen merk gebruikt dit prefix","lost":"Er zijn cijfers verloren. Haal deze code opnieuw uit de bron","letters":"Geen barcode: de waarde bevat andere tekens dan cijfers","digit":"Fout: het laatste cijfer moet {digit} zijn, of een ander cijfer klopt niet","length":"Verkeerde lengte: {n} cijfers"},"zero":["1 nul","{n} nullen"],"sum":"{v} geldig, {f} hersteld, {i} ongeldig","copy":"Herstelde kolom kopiëren","copied":"Gekopieerd"}, f = document.getElementById("f"), $ = (id) => document.getElementById(id);
+let rows = [];
+const say = (r) => { const w = reason(r); return t.r[w.key].replace("{n}", w.key === "zeros" ? t.zero[w.n > 1 ? 1 : 0].replace("{n}", w.n) : w.n).replace("{digit}", w.digit); };
+function show() {
+  rows = list(f.in.value); const n = (s) => rows.filter((r) => r?.status === s).length;
+  $("sum").textContent = t.sum.replace("{v}", n("valid")).replace("{f}", n("fixed")).replace("{i}", n("invalid"));
+  $("rows").replaceChildren(...rows.flatMap((r, i) => { if (!r) return []; const tr = document.createElement("tr"); for (const x of [i + 1, r.input, form(r, f.size.value), say(r)]) tr.insertCell().textContent = x; return [tr]; }));
+}
+f.addEventListener("input", show); show();
+$("copy").addEventListener("click", async () => { await navigator.clipboard.writeText(rows.map((r) => (r ? form(r, f.size.value) : "")).join("\n")); $("copy").textContent = t.copied; setTimeout(() => ($("copy").textContent = t.copy), 1500); });
+</script>
+</body>
+</html>

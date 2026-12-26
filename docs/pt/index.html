@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recuperar códigos EAN e UPC que o Excel alterou</title>
+<meta name="description" content="Cole uma coluna de códigos EAN, UPC ou GTIN. A página repõe os zeros em falta, verifica o dígito de controlo e assinala os códigos perdidos por 1,94E+11.">
+<link rel="canonical" href="https://disable-0001.github.io/barcode-validator/pt/">
+<link rel="alternate" hreflang="en" href="https://disable-0001.github.io/barcode-validator/">
+<link rel="alternate" hreflang="de" href="https://disable-0001.github.io/barcode-validator/de/">
+<link rel="alternate" hreflang="es" href="https://disable-0001.github.io/barcode-validator/es/">
+<link rel="alternate" hreflang="fr" href="https://disable-0001.github.io/barcode-validator/fr/">
+<link rel="alternate" hreflang="it" href="https://disable-0001.github.io/barcode-validator/it/">
+<link rel="alternate" hreflang="nl" href="https://disable-0001.github.io/barcode-validator/nl/">
+<link rel="alternate" hreflang="pl" href="https://disable-0001.github.io/barcode-validator/pl/">
+<link rel="alternate" hreflang="pt" href="https://disable-0001.github.io/barcode-validator/pt/">
+<link rel="alternate" hreflang="x-default" href="https://disable-0001.github.io/barcode-validator/">
+<link rel="stylesheet" href="../style.css">
+<style>#in{height:12rem;font-variant-numeric:tabular-nums}td{font-variant-numeric:tabular-nums}td:nth-child(3){font-weight:600}</style>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"Recuperar códigos EAN e UPC que o Excel alterou","url":"https://disable-0001.github.io/barcode-validator/pt/","description":"Cole uma coluna de códigos EAN, UPC ou GTIN. A página repõe os zeros em falta, verifica o dígito de controlo e assinala os códigos perdidos por 1,94E+11.","inLanguage":"pt","applicationCategory":"BusinessApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"creator":{"@type":"Organization","name":"Barcodes.gg","url":"https://barcodes.gg/"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Porque é que o Excel retira o zero do início?","acceptedAnswer":{"@type":"Answer","text":"O Excel lê o código como um número, e um número não tem zeros no início. O UPC 036000291452 passa a 36000291452. O último dígito é calculado a partir dos outros, por isso prova se o zero acrescentado está certo."}},{"@type":"Question","name":"O que significa 1,94503E+11?","acceptedAnswer":{"@type":"Answer","text":"Com o formato Geral, o Excel mostra assim um número com mais de 11 dígitos. No ficheiro do Excel, o número completo muitas vezes ainda lá está: clique na célula e veja a barra de fórmulas. Se vir todos os dígitos, ponha a coluna no formato Número com 0 casas decimais e copie-a outra vez."}},{"@type":"Question","name":"Posso recuperar o código de um CSV que contém 1,94503E+11?","acceptedAnswer":{"@type":"Answer","text":"Não. O ficheiro só guarda os primeiros seis dígitos, e muitos produtos têm os mesmos. Exporte a lista outra vez da origem ou leia os produtos com um leitor."}},{"@type":"Question","name":"Que fórmula acrescenta os zeros no Excel?","acceptedAnswer":{"@type":"Answer","text":"=TEXTO(A1;\"0000000000000\") escreve um EAN com 13 dígitos. Para um UPC use 12 zeros. A fórmula completa qualquer número curto, mesmo errado, por isso verifique depois o último dígito."}},{"@type":"Question","name":"Como evito que o Excel altere os códigos?","acceptedAnswer":{"@type":"Answer","text":"Não abra o CSV com um duplo clique. Importe-o em Dados, De Texto/CSV e ponha a coluna como Texto. O Microsoft 365 e o Excel 2024 também têm uma opção que mantém os zeros no início."}},{"@type":"Question","name":"Um código válido significa que o produto existe?","acceptedAnswer":{"@type":"Answer","text":"Não. A verificação só prova que os dígitos combinam. Para ver o produto, procure o código numa base de dados."}}]}]</script>
+</head>
+<body>
+<nav><a href=".././" lang="en" hreflang="en">English</a> <a href="../de/" lang="de" hreflang="de">Deutsch</a> <a href="../es/" lang="es" hreflang="es">Español</a> <a href="../fr/" lang="fr" hreflang="fr">Français</a> <a href="../it/" lang="it" hreflang="it">Italiano</a> <a href="../nl/" lang="nl" hreflang="nl">Nederlands</a> <a href="../pl/" lang="pl" hreflang="pl">Polski</a> <b>Português</b></nav>
+<main>
+<h1>Recupere os códigos de barras que o Excel alterou</h1>
+<p>Cole a sua coluna. A página repõe os zeros que o Excel retirou, verifica o último dígito de cada código e mostra que códigos tem de ir buscar outra vez à origem. Os códigos ficam no seu navegador.</p>
+<form id="f" onsubmit="return false">
+<label class="wide">Códigos de barras, um por linha<textarea id="in" name="in" spellcheck="false" autocomplete="off">36000291452
+4006381333931
+1.94503E+11
+036000291453
+DD1391-100</textarea></label>
+<label class="wide">Escrever o resultado como<select name="size"><option value="">forma completa mais curta</option><option value="12">UPC, 12 dígitos</option><option value="13">EAN, 13 dígitos</option><option value="14">GTIN, 14 dígitos</option></select></label>
+<button type="button" id="copy">Copiar a coluna recuperada</button>
+</form>
+<p class="note">Antes de colar o resultado no Excel, selecione a coluna vazia e escolha o formato Texto. As linhas sem código válido ficam vazias, por isso as linhas continuam a corresponder.</p>
+<p class="verdict" id="sum" aria-live="polite">1 válidos, 1 recuperados, 3 inválidos</p>
+<div class="scroll"><table><thead><tr><th>Linha</th><th>O seu valor</th><th>Resultado</th><th>O que a página encontrou</th></tr></thead><tbody id="rows"><tr><td>1</td><td>36000291452</td><td>036000291452</td><td>Recuperado com 1 zero no início</td></tr><tr><td>2</td><td>4006381333931</td><td>4006381333931</td><td>Válido</td></tr><tr><td>3</td><td>1.94503E+11</td><td></td><td>Faltam dígitos. Vá buscar este código outra vez à origem</td></tr><tr><td>4</td><td>036000291453</td><td></td><td>Errado: o último dígito deve ser 2, ou outro dígito está errado</td></tr><tr><td>5</td><td>DD1391-100</td><td></td><td>Não é um código de barras: contém outros caracteres</td></tr></tbody></table></div>
+<h2>Perguntas</h2>
+<h3>Porque é que o Excel retira o zero do início?</h3>
+<p>O Excel lê o código como um número, e um número não tem zeros no início. O UPC 036000291452 passa a 36000291452. O último dígito é calculado a partir dos outros, por isso prova se o zero acrescentado está certo.</p>
+<h3>O que significa 1,94503E+11?</h3>
+<p>Com o formato Geral, o Excel mostra assim um número com mais de 11 dígitos. No ficheiro do Excel, o número completo muitas vezes ainda lá está: clique na célula e veja a barra de fórmulas. Se vir todos os dígitos, ponha a coluna no formato Número com 0 casas decimais e copie-a outra vez.</p>
+<h3>Posso recuperar o código de um CSV que contém 1,94503E+11?</h3>
+<p>Não. O ficheiro só guarda os primeiros seis dígitos, e muitos produtos têm os mesmos. Exporte a lista outra vez da origem ou leia os produtos com um leitor.</p>
+<h3>Que fórmula acrescenta os zeros no Excel?</h3>
+<p>=TEXTO(A1;&quot;0000000000000&quot;) escreve um EAN com 13 dígitos. Para um UPC use 12 zeros. A fórmula completa qualquer número curto, mesmo errado, por isso verifique depois o último dígito.</p>
+<h3>Como evito que o Excel altere os códigos?</h3>
+<p>Não abra o CSV com um duplo clique. Importe-o em Dados, De Texto/CSV e ponha a coluna como Texto. O Microsoft 365 e o Excel 2024 também têm uma opção que mantém os zeros no início.</p>
+<h3>Um código válido significa que o produto existe?</h3>
+<p>Não. A verificação só prova que os dígitos combinam. Para ver o produto, procure o código numa base de dados.</p>
+<ul><li><a href="https://support.microsoft.com/pt-pt/office/keeping-leading-zeros-and-large-numbers-1bf7b935-36e1-4985-842f-5dfa51f85fe7">Ajuda da Microsoft: zeros no início e números grandes</a></li><li><a href="https://barcodes.gg/">Procurar um par pelo código de barras (em inglês)</a></li><li><a href="https://barcodes.gg/tools/check-digit-calculator">Calcular um dígito de controlo em falta (em inglês)</a></li><li><a href="https://barcodes.gg/tools/gtin-converter">Converter UPC, EAN e GTIN (em inglês)</a></li><li><a href="https://disable-0001.github.io/sneaker-box-label-reader/">O que significa o código de barras da caixa? (em inglês)</a></li></ul>
+</main>
+<footer><p>Feito pela <a href="https://barcodes.gg/">Barcodes.gg</a>, uma base de dados de códigos de barras de sneakers e streetwear. <a href="https://github.com/disable-0001/barcode-validator">GitHub</a></p></footer>
+<script type="module">
+import { form, list, reason } from "../list.js";
+const t = {"r":{"ok":"Válido","zeros":"Recuperado com {n} no início","upce":"UPC curto válido (UPC-E)","book":"Válido, número de um livro (ISBN)","magazine":"Válido, número de uma revista (ISSN)","store":"Válido, mas só para uso dentro de uma loja","coupon":"Válido, mas é um cupão ou um vale","reserved":"Dígitos válidos, mas nenhuma marca usa este prefixo","lost":"Faltam dígitos. Vá buscar este código outra vez à origem","letters":"Não é um código de barras: contém outros caracteres","digit":"Errado: o último dígito deve ser {digit}, ou outro dígito está errado","length":"Comprimento errado: {n} dígitos"},"zero":["1 zero","{n} zeros"],"sum":"{v} válidos, {f} recuperados, {i} inválidos","copy":"Copiar a coluna recuperada","copied":"Copiado"}, f = document.getElementById("f"), $ = (id) => document.getElementById(id);
+let rows = [];
+const say = (r) => { const w = reason(r); return t.r[w.key].replace("{n}", w.key === "zeros" ? t.zero[w.n > 1 ? 1 : 0].replace("{n}", w.n) : w.n).replace("{digit}", w.digit); };
+function show() {
+  rows = list(f.in.value); const n = (s) => rows.filter((r) => r?.status === s).length;
+  $("sum").textContent = t.sum.replace("{v}", n("valid")).replace("{f}", n("fixed")).replace("{i}", n("invalid"));
+  $("rows").replaceChildren(...rows.flatMap((r, i) => { if (!r) return []; const tr = document.createElement("tr"); for (const x of [i + 1, r.input, form(r, f.size.value), say(r)]) tr.insertCell().textContent = x; return [tr]; }));
+}
+f.addEventListener("input", show); show();
+$("copy").addEventListener("click", async () => { await navigator.clipboard.writeText(rows.map((r) => (r ? form(r, f.size.value) : "")).join("\n")); $("copy").textContent = t.copied; setTimeout(() => ($("copy").textContent = t.copy), 1500); });
+</script>
+</body>
+</html>

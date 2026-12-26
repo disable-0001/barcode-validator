@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Riparare i codici EAN e UPC che Excel ha cambiato</title>
+<meta name="description" content="Incolla una colonna di codici EAN, UPC o GTIN. La pagina rimette gli zeri mancanti, controlla la cifra di controllo e segnala i codici persi per 1,94E+11.">
+<link rel="canonical" href="https://disable-0001.github.io/barcode-validator/it/">
+<link rel="alternate" hreflang="en" href="https://disable-0001.github.io/barcode-validator/">
+<link rel="alternate" hreflang="de" href="https://disable-0001.github.io/barcode-validator/de/">
+<link rel="alternate" hreflang="es" href="https://disable-0001.github.io/barcode-validator/es/">
+<link rel="alternate" hreflang="fr" href="https://disable-0001.github.io/barcode-validator/fr/">
+<link rel="alternate" hreflang="it" href="https://disable-0001.github.io/barcode-validator/it/">
+<link rel="alternate" hreflang="nl" href="https://disable-0001.github.io/barcode-validator/nl/">
+<link rel="alternate" hreflang="pl" href="https://disable-0001.github.io/barcode-validator/pl/">
+<link rel="alternate" hreflang="pt" href="https://disable-0001.github.io/barcode-validator/pt/">
+<link rel="alternate" hreflang="x-default" href="https://disable-0001.github.io/barcode-validator/">
+<link rel="stylesheet" href="../style.css">
+<style>#in{height:12rem;font-variant-numeric:tabular-nums}td{font-variant-numeric:tabular-nums}td:nth-child(3){font-weight:600}</style>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"Riparare i codici EAN e UPC che Excel ha cambiato","url":"https://disable-0001.github.io/barcode-validator/it/","description":"Incolla una colonna di codici EAN, UPC o GTIN. La pagina rimette gli zeri mancanti, controlla la cifra di controllo e segnala i codici persi per 1,94E+11.","inLanguage":"it","applicationCategory":"BusinessApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"creator":{"@type":"Organization","name":"Barcodes.gg","url":"https://barcodes.gg/"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Perché Excel toglie lo zero iniziale?","acceptedAnswer":{"@type":"Answer","text":"Excel legge il codice come un numero, e un numero non ha zeri all’inizio. L’UPC 036000291452 diventa 36000291452. L’ultima cifra si calcola dalle altre, quindi dimostra se lo zero aggiunto è corretto."}},{"@type":"Question","name":"Che cosa significa 1,94503E+11?","acceptedAnswer":{"@type":"Answer","text":"Con il formato Generale, Excel mostra così un numero di più di 11 cifre. Nel file Excel il numero intero spesso c’è ancora: fai clic sulla cella e guarda la barra della formula. Se vedi tutte le cifre, imposta la colonna sul formato Numero con 0 decimali e copiala di nuovo."}},{"@type":"Question","name":"Posso recuperare il codice da un CSV che contiene 1,94503E+11?","acceptedAnswer":{"@type":"Answer","text":"No. Il file contiene solo le prime sei cifre, e molti prodotti le hanno uguali. Esporta di nuovo la lista dalla fonte oppure scansiona i prodotti."}},{"@type":"Question","name":"Quale formula aggiunge gli zeri in Excel?","acceptedAnswer":{"@type":"Answer","text":"=TESTO(A1;\"0000000000000\") scrive un EAN di 13 cifre. Per un UPC usa 12 zeri. La formula completa ogni numero corto, anche se è sbagliato, quindi dopo controlla l’ultima cifra."}},{"@type":"Question","name":"Come evito che Excel cambi i codici?","acceptedAnswer":{"@type":"Answer","text":"Non aprire il CSV con un doppio clic. Importalo con Dati, Da testo/CSV e imposta la colonna su Testo. Microsoft 365 ed Excel 2024 hanno anche un’opzione che conserva gli zeri iniziali."}},{"@type":"Question","name":"Un codice valido significa che il prodotto esiste?","acceptedAnswer":{"@type":"Answer","text":"No. Il controllo dimostra solo che le cifre sono coerenti. Per vedere il prodotto, cerca il codice in un database."}}]}]</script>
+</head>
+<body>
+<nav><a href=".././" lang="en" hreflang="en">English</a> <a href="../de/" lang="de" hreflang="de">Deutsch</a> <a href="../es/" lang="es" hreflang="es">Español</a> <a href="../fr/" lang="fr" hreflang="fr">Français</a> <b>Italiano</b> <a href="../nl/" lang="nl" hreflang="nl">Nederlands</a> <a href="../pl/" lang="pl" hreflang="pl">Polski</a> <a href="../pt/" lang="pt" hreflang="pt">Português</a></nav>
+<main>
+<h1>Ripara i codici a barre che Excel ha cambiato</h1>
+<p>Incolla la tua colonna. La pagina rimette gli zeri tolti da Excel, controlla l’ultima cifra di ogni codice e mostra quali codici devi riprendere dalla fonte. I codici restano nel tuo browser.</p>
+<form id="f" onsubmit="return false">
+<label class="wide">Codici a barre, uno per riga<textarea id="in" name="in" spellcheck="false" autocomplete="off">36000291452
+4006381333931
+1.94503E+11
+036000291453
+DD1391-100</textarea></label>
+<label class="wide">Scrivi il risultato come<select name="size"><option value="">forma completa più corta</option><option value="12">UPC, 12 cifre</option><option value="13">EAN, 13 cifre</option><option value="14">GTIN, 14 cifre</option></select></label>
+<button type="button" id="copy">Copia la colonna riparata</button>
+</form>
+<p class="note">Prima di incollare il risultato in Excel, seleziona la colonna vuota e scegli il formato Testo. Le righe senza codice valido restano vuote, quindi le righe corrispondono ancora.</p>
+<p class="verdict" id="sum" aria-live="polite">1 validi, 1 riparati, 3 non validi</p>
+<div class="scroll"><table><thead><tr><th>Riga</th><th>Il tuo valore</th><th>Risultato</th><th>Che cosa ha trovato la pagina</th></tr></thead><tbody id="rows"><tr><td>1</td><td>36000291452</td><td>036000291452</td><td>Riparato con 1 zero all’inizio</td></tr><tr><td>2</td><td>4006381333931</td><td>4006381333931</td><td>Valido</td></tr><tr><td>3</td><td>1.94503E+11</td><td></td><td>Alcune cifre sono perse. Riprendi il codice dalla fonte</td></tr><tr><td>4</td><td>036000291453</td><td></td><td>Sbagliato: l’ultima cifra deve essere 2, oppure è sbagliata un’altra cifra</td></tr><tr><td>5</td><td>DD1391-100</td><td></td><td>Non è un codice a barre: contiene altri caratteri</td></tr></tbody></table></div>
+<h2>Domande</h2>
+<h3>Perché Excel toglie lo zero iniziale?</h3>
+<p>Excel legge il codice come un numero, e un numero non ha zeri all’inizio. L’UPC 036000291452 diventa 36000291452. L’ultima cifra si calcola dalle altre, quindi dimostra se lo zero aggiunto è corretto.</p>
+<h3>Che cosa significa 1,94503E+11?</h3>
+<p>Con il formato Generale, Excel mostra così un numero di più di 11 cifre. Nel file Excel il numero intero spesso c’è ancora: fai clic sulla cella e guarda la barra della formula. Se vedi tutte le cifre, imposta la colonna sul formato Numero con 0 decimali e copiala di nuovo.</p>
+<h3>Posso recuperare il codice da un CSV che contiene 1,94503E+11?</h3>
+<p>No. Il file contiene solo le prime sei cifre, e molti prodotti le hanno uguali. Esporta di nuovo la lista dalla fonte oppure scansiona i prodotti.</p>
+<h3>Quale formula aggiunge gli zeri in Excel?</h3>
+<p>=TESTO(A1;&quot;0000000000000&quot;) scrive un EAN di 13 cifre. Per un UPC usa 12 zeri. La formula completa ogni numero corto, anche se è sbagliato, quindi dopo controlla l’ultima cifra.</p>
+<h3>Come evito che Excel cambi i codici?</h3>
+<p>Non aprire il CSV con un doppio clic. Importalo con Dati, Da testo/CSV e imposta la colonna su Testo. Microsoft 365 ed Excel 2024 hanno anche un’opzione che conserva gli zeri iniziali.</p>
+<h3>Un codice valido significa che il prodotto esiste?</h3>
+<p>No. Il controllo dimostra solo che le cifre sono coerenti. Per vedere il prodotto, cerca il codice in un database.</p>
+<ul><li><a href="https://support.microsoft.com/it-it/office/keeping-leading-zeros-and-large-numbers-1bf7b935-36e1-4985-842f-5dfa51f85fe7">Guida di Microsoft: zeri iniziali e numeri grandi</a></li><li><a href="https://barcodes.gg/">Cercare un paio di sneakers dal codice a barre (in inglese)</a></li><li><a href="https://barcodes.gg/tools/check-digit-calculator">Calcolare una cifra di controllo mancante (in inglese)</a></li><li><a href="https://barcodes.gg/tools/gtin-converter">Convertire UPC, EAN e GTIN (in inglese)</a></li><li><a href="https://disable-0001.github.io/sneaker-box-label-reader/">Che cosa significa il codice a barre sulla scatola? (in inglese)</a></li></ul>
+</main>
+<footer><p>Creato da <a href="https://barcodes.gg/">Barcodes.gg</a>, un database di codici a barre di sneakers e streetwear. <a href="https://github.com/disable-0001/barcode-validator">GitHub</a></p></footer>
+<script type="module">
+import { form, list, reason } from "../list.js";
+const t = {"r":{"ok":"Valido","zeros":"Riparato con {n} all’inizio","upce":"UPC corto valido (UPC-E)","book":"Valido, numero di un libro (ISBN)","magazine":"Valido, numero di una rivista (ISSN)","store":"Valido, ma solo per uso interno di un negozio","coupon":"Valido, ma è un coupon o un buono","reserved":"Cifre valide, ma nessun marchio usa questo prefisso","lost":"Alcune cifre sono perse. Riprendi il codice dalla fonte","letters":"Non è un codice a barre: contiene altri caratteri","digit":"Sbagliato: l’ultima cifra deve essere {digit}, oppure è sbagliata un’altra cifra","length":"Lunghezza sbagliata: {n} cifre"},"zero":["1 zero","{n} zeri"],"sum":"{v} validi, {f} riparati, {i} non validi","copy":"Copia la colonna riparata","copied":"Copiato"}, f = document.getElementById("f"), $ = (id) => document.getElementById(id);
+let rows = [];
+const say = (r) => { const w = reason(r); return t.r[w.key].replace("{n}", w.key === "zeros" ? t.zero[w.n > 1 ? 1 : 0].replace("{n}", w.n) : w.n).replace("{digit}", w.digit); };
+function show() {
+  rows = list(f.in.value); const n = (s) => rows.filter((r) => r?.status === s).length;
+  $("sum").textContent = t.sum.replace("{v}", n("valid")).replace("{f}", n("fixed")).replace("{i}", n("invalid"));
+  $("rows").replaceChildren(...rows.flatMap((r, i) => { if (!r) return []; const tr = document.createElement("tr"); for (const x of [i + 1, r.input, form(r, f.size.value), say(r)]) tr.insertCell().textContent = x; return [tr]; }));
+}
+f.addEventListener("input", show); show();
+$("copy").addEventListener("click", async () => { await navigator.clipboard.writeText(rows.map((r) => (r ? form(r, f.size.value) : "")).join("\n")); $("copy").textContent = t.copied; setTimeout(() => ($("copy").textContent = t.copy), 1500); });
+</script>
+</body>
+</html>
