@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Repair UPC and EAN barcodes that Excel changed</title>
+<meta name="description" content="Paste a column of UPC, EAN or GTIN codes. The page puts the missing zeros back, checks each check digit and marks the codes that 1.94E+11 destroyed.">
+<link rel="canonical" href="https://disable-0001.github.io/barcode-validator/">
+<link rel="alternate" hreflang="en" href="https://disable-0001.github.io/barcode-validator/">
+<link rel="alternate" hreflang="de" href="https://disable-0001.github.io/barcode-validator/de/">
+<link rel="alternate" hreflang="es" href="https://disable-0001.github.io/barcode-validator/es/">
+<link rel="alternate" hreflang="fr" href="https://disable-0001.github.io/barcode-validator/fr/">
+<link rel="alternate" hreflang="x-default" href="https://disable-0001.github.io/barcode-validator/">
+<link rel="stylesheet" href="style.css">
+<style>#in{height:12rem;font-variant-numeric:tabular-nums}td{font-variant-numeric:tabular-nums}td:nth-child(3){font-weight:600}</style>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"Repair UPC and EAN barcodes that Excel changed","url":"https://disable-0001.github.io/barcode-validator/","description":"Paste a column of UPC, EAN or GTIN codes. The page puts the missing zeros back, checks each check digit and marks the codes that 1.94E+11 destroyed.","inLanguage":"en","applicationCategory":"BusinessApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"creator":{"@type":"Organization","name":"Barcodes.gg","url":"https://barcodes.gg/"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why does Excel remove the zero of a UPC?","acceptedAnswer":{"@type":"Answer","text":"Excel reads the code as a number, and a number has no zeros at the front. The UPC 036000291452 becomes 36000291452. The last digit of a UPC is calculated from the other digits, so it proves if the added zero is correct."}},{"@type":"Question","name":"What does 1.94503E+11 mean?","acceptedAnswer":{"@type":"Answer","text":"Excel shows a number with more than 11 digits in this short form when the cell has the General format. In the Excel file the full number is often still there: click the cell and look at the formula bar. If the bar shows all digits, set the column to the Number format with 0 decimals and copy it again."}},{"@type":"Question","name":"Can I get the code back from a CSV file that holds 1.94503E+11?","acceptedAnswer":{"@type":"Answer","text":"No. The file holds only the first six digits, and many products share them. Export the list from the source again, or scan the products."}},{"@type":"Question","name":"Which formula adds the zeros in Excel?","acceptedAnswer":{"@type":"Answer","text":"=TEXT(A1,\"000000000000\") writes a UPC with 12 digits. Use 13 zeros for an EAN. The formula adds zeros to each short number, also to a wrong one, so check the last digit after it."}},{"@type":"Question","name":"How do I stop Excel from changing the codes?","acceptedAnswer":{"@type":"Answer","text":"Do not open the CSV file with a double click. Import it with Data, From Text/CSV and set the column to Text. Microsoft 365 and Excel 2024 also have a setting that keeps zeros at the front."}},{"@type":"Question","name":"Does a valid code mean that the product exists?","acceptedAnswer":{"@type":"Answer","text":"No. The check proves only that the digits fit together. To see the product, look the code up in a database."}}]}]</script>
+</head>
+<body>
+<nav><b>English</b> <a href="de/" lang="de" hreflang="de">Deutsch</a> <a href="es/" lang="es" hreflang="es">Español</a> <a href="fr/" lang="fr" hreflang="fr">Français</a></nav>
+<main>
+<h1>Repair the barcodes that Excel changed</h1>
+<p>Paste your column. The page puts back the zeros that Excel removed, checks the last digit of each code and shows which codes you must take from the source again. The codes stay in your browser.</p>
+<form id="f" onsubmit="return false">
+<label class="wide">Barcodes, one on each line<textarea id="in" name="in" spellcheck="false" autocomplete="off">36000291452
+4006381333931
+1.94503E+11
+036000291453
+DD1391-100</textarea></label>
+<label class="wide">Write the result as<select name="size"><option value="">the shortest full form</option><option value="12">UPC, 12 digits</option><option value="13">EAN, 13 digits</option><option value="14">GTIN, 14 digits</option></select></label>
+<button type="button" id="copy">Copy the repaired column</button>
+</form>
+<p class="note">Before you paste the result into Excel, select the empty column and set its format to Text. Lines without a valid code stay empty, so the rows still match.</p>
+<p class="verdict" id="sum" aria-live="polite">1 valid, 1 repaired, 3 not valid</p>
+<div class="scroll"><table><thead><tr><th>Line</th><th>Your value</th><th>Result</th><th>What the page found</th></tr></thead><tbody id="rows"><tr><td>1</td><td>36000291452</td><td>036000291452</td><td>Repaired: 1 zero missing at the front</td></tr><tr><td>2</td><td>4006381333931</td><td>4006381333931</td><td>Valid</td></tr><tr><td>3</td><td>1.94503E+11</td><td></td><td>Digits are lost. Take this code from the source again</td></tr><tr><td>4</td><td>036000291453</td><td></td><td>Wrong: the last digit must be 2, or another digit is wrong</td></tr><tr><td>5</td><td>DD1391-100</td><td></td><td>Not a barcode: it holds other characters than digits</td></tr></tbody></table></div>
+<h2>Questions</h2>
+<h3>Why does Excel remove the zero of a UPC?</h3>
+<p>Excel reads the code as a number, and a number has no zeros at the front. The UPC 036000291452 becomes 36000291452. The last digit of a UPC is calculated from the other digits, so it proves if the added zero is correct.</p>
+<h3>What does 1.94503E+11 mean?</h3>
+<p>Excel shows a number with more than 11 digits in this short form when the cell has the General format. In the Excel file the full number is often still there: click the cell and look at the formula bar. If the bar shows all digits, set the column to the Number format with 0 decimals and copy it again.</p>
+<h3>Can I get the code back from a CSV file that holds 1.94503E+11?</h3>
+<p>No. The file holds only the first six digits, and many products share them. Export the list from the source again, or scan the products.</p>
+<h3>Which formula adds the zeros in Excel?</h3>
+<p>=TEXT(A1,&quot;000000000000&quot;) writes a UPC with 12 digits. Use 13 zeros for an EAN. The formula adds zeros to each short number, also to a wrong one, so check the last digit after it.</p>
+<h3>How do I stop Excel from changing the codes?</h3>
+<p>Do not open the CSV file with a double click. Import it with Data, From Text/CSV and set the column to Text. Microsoft 365 and Excel 2024 also have a setting that keeps zeros at the front.</p>
+<h3>Does a valid code mean that the product exists?</h3>
+<p>No. The check proves only that the digits fit together. To see the product, look the code up in a database.</p>
+<ul><li><a href="https://support.microsoft.com/en-us/office/keeping-leading-zeros-and-large-numbers-1bf7b935-36e1-4985-842f-5dfa51f85fe7">Help from Microsoft: leading zeros and large numbers</a></li><li><a href="https://barcodes.gg/">Look up a sneaker by its barcode</a></li><li><a href="https://barcodes.gg/tools/check-digit-calculator">Calculate a missing check digit</a></li><li><a href="https://barcodes.gg/tools/gtin-converter">Convert UPC, EAN and GTIN</a></li><li><a href="https://disable-0001.github.io/sneaker-box-label-reader/">What does the barcode on a shoe box mean?</a></li></ul>
+</main>
+<footer><p>Made by <a href="https://barcodes.gg/">Barcodes.gg</a>, a barcode database for sneakers and streetwear. <a href="https://github.com/disable-0001/barcode-validator">GitHub</a></p></footer>
+<script type="module">
+import { form, list, reason } from "./list.js";
+const t = {"r":{"ok":"Valid","zeros":"Repaired: {n} missing at the front","upce":"Valid short UPC (UPC-E)","book":"Valid, a book number (ISBN)","magazine":"Valid, a magazine number (ISSN)","store":"Valid, but only for use inside one shop","coupon":"Valid, but a coupon or refund code","reserved":"Valid digits, but no brand uses this prefix","lost":"Digits are lost. Take this code from the source again","letters":"Not a barcode: it holds other characters than digits","digit":"Wrong: the last digit must be {digit}, or another digit is wrong","length":"Wrong length: {n} digits"},"zero":["1 zero","{n} zeros"],"sum":"{v} valid, {f} repaired, {i} not valid","copy":"Copy the repaired column","copied":"Copied"}, f = document.getElementById("f"), $ = (id) => document.getElementById(id);
+let rows = [];
+const say = (r) => { const w = reason(r); return t.r[w.key].replace("{n}", w.key === "zeros" ? t.zero[w.n > 1 ? 1 : 0].replace("{n}", w.n) : w.n).replace("{digit}", w.digit); };
+function show() {
+  rows = list(f.in.value); const n = (s) => rows.filter((r) => r?.status === s).length;
+  $("sum").textContent = t.sum.replace("{v}", n("valid")).replace("{f}", n("fixed")).replace("{i}", n("invalid"));
+  $("rows").replaceChildren(...rows.flatMap((r, i) => { if (!r) return []; const tr = document.createElement("tr"); for (const x of [i + 1, r.input, form(r, f.size.value), say(r)]) tr.insertCell().textContent = x; return [tr]; }));
+}
+f.addEventListener("input", show); show();
+$("copy").addEventListener("click", async () => { await navigator.clipboard.writeText(rows.map((r) => (r ? form(r, f.size.value) : "")).join("\n")); $("copy").textContent = t.copied; setTimeout(() => ($("copy").textContent = t.copy), 1500); });
+</script>
+</body>
+</html>

@@ -11,6 +11,10 @@ Checks a list of barcodes and repairs the ones that a spreadsheet broke:
 
 [Barcodes.gg](https://barcodes.gg) maintains this repository. You can also run it without code as the [Barcode Validator Actor on Apify](https://apify.com/barcodesgg/barcode-validator).
 
+## In your browser
+
+Paste a column of codes, and copy it back with the lost zeros in place: [English](https://disable-0001.github.io/barcode-validator/), [Deutsch](https://disable-0001.github.io/barcode-validator/de/), [Español](https://disable-0001.github.io/barcode-validator/es/), [Français](https://disable-0001.github.io/barcode-validator/fr/). The codes stay on your computer.
+
 ## Command line
 
 Node.js 18 or later. Put one barcode on each line:

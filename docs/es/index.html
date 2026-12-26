@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recuperar códigos EAN y UPC que Excel ha cambiado</title>
+<meta name="description" content="Pega una columna de códigos EAN, UPC o GTIN. La página añade los ceros que faltan, comprueba el dígito de control y marca los códigos perdidos por 1,94E+11.">
+<link rel="canonical" href="https://disable-0001.github.io/barcode-validator/es/">
+<link rel="alternate" hreflang="en" href="https://disable-0001.github.io/barcode-validator/">
+<link rel="alternate" hreflang="de" href="https://disable-0001.github.io/barcode-validator/de/">
+<link rel="alternate" hreflang="es" href="https://disable-0001.github.io/barcode-validator/es/">
+<link rel="alternate" hreflang="fr" href="https://disable-0001.github.io/barcode-validator/fr/">
+<link rel="alternate" hreflang="x-default" href="https://disable-0001.github.io/barcode-validator/">
+<link rel="stylesheet" href="../style.css">
+<style>#in{height:12rem;font-variant-numeric:tabular-nums}td{font-variant-numeric:tabular-nums}td:nth-child(3){font-weight:600}</style>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"Recuperar códigos EAN y UPC que Excel ha cambiado","url":"https://disable-0001.github.io/barcode-validator/es/","description":"Pega una columna de códigos EAN, UPC o GTIN. La página añade los ceros que faltan, comprueba el dígito de control y marca los códigos perdidos por 1,94E+11.","inLanguage":"es","applicationCategory":"BusinessApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"creator":{"@type":"Organization","name":"Barcodes.gg","url":"https://barcodes.gg/"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Por qué Excel quita el cero del principio?","acceptedAnswer":{"@type":"Answer","text":"Excel lee el código como un número, y un número no tiene ceros a la izquierda. El UPC 036000291452 se convierte en 36000291452. El último dígito se calcula con los demás, así que demuestra si el cero añadido es correcto."}},{"@type":"Question","name":"¿Qué significa 1,94503E+11?","acceptedAnswer":{"@type":"Answer","text":"Con el formato General, Excel muestra así un número de más de 11 dígitos. En el archivo de Excel suele seguir el número completo: haz clic en la celda y mira la barra de fórmulas. Si ves todos los dígitos, pon la columna en formato Número con 0 decimales y cópiala otra vez."}},{"@type":"Question","name":"¿Puedo recuperar el código de un CSV que contiene 1,94503E+11?","acceptedAnswer":{"@type":"Answer","text":"No. El archivo solo guarda los seis primeros dígitos, y muchos productos los comparten. Exporta la lista otra vez desde el origen o escanea los productos."}},{"@type":"Question","name":"¿Qué fórmula añade los ceros en Excel?","acceptedAnswer":{"@type":"Answer","text":"=TEXTO(A1;\"0000000000000\") escribe un EAN de 13 dígitos. Para un UPC usa 12 ceros. La fórmula rellena cualquier número corto, también uno incorrecto, así que comprueba después el último dígito."}},{"@type":"Question","name":"¿Cómo evito que Excel cambie los códigos?","acceptedAnswer":{"@type":"Answer","text":"No abras el CSV con doble clic. Impórtalo con Datos, De texto/CSV y pon la columna como Texto. Microsoft 365 y Excel 2024 tienen además una opción que conserva los ceros a la izquierda."}},{"@type":"Question","name":"¿Un código válido significa que el producto existe?","acceptedAnswer":{"@type":"Answer","text":"No. La comprobación solo demuestra que los dígitos encajan. Para ver el producto, busca el código en una base de datos."}}]}]</script>
+</head>
+<body>
+<nav><a href=".././" lang="en" hreflang="en">English</a> <a href="../de/" lang="de" hreflang="de">Deutsch</a> <b>Español</b> <a href="../fr/" lang="fr" hreflang="fr">Français</a></nav>
+<main>
+<h1>Recupera los códigos de barras que Excel ha cambiado</h1>
+<p>Pega tu columna. La página añade los ceros que Excel ha quitado, comprueba el último dígito de cada código y muestra qué códigos debes sacar otra vez del origen. Los códigos no salen de tu navegador.</p>
+<form id="f" onsubmit="return false">
+<label class="wide">Códigos de barras, uno por línea<textarea id="in" name="in" spellcheck="false" autocomplete="off">36000291452
+4006381333931
+1.94503E+11
+036000291453
+DD1391-100</textarea></label>
+<label class="wide">Escribir el resultado como<select name="size"><option value="">la forma completa más corta</option><option value="12">UPC, 12 dígitos</option><option value="13">EAN, 13 dígitos</option><option value="14">GTIN, 14 dígitos</option></select></label>
+<button type="button" id="copy">Copiar la columna reparada</button>
+</form>
+<p class="note">Antes de pegar el resultado en Excel, selecciona la columna vacía y ponle el formato Texto. Las líneas sin código válido quedan vacías, así que las filas siguen coincidiendo.</p>
+<p class="verdict" id="sum" aria-live="polite">1 válidos, 1 reparados, 3 no válidos</p>
+<div class="scroll"><table><thead><tr><th>Línea</th><th>Tu valor</th><th>Resultado</th><th>Qué ha encontrado la página</th></tr></thead><tbody id="rows"><tr><td>1</td><td>36000291452</td><td>036000291452</td><td>Reparado con 1 cero al principio</td></tr><tr><td>2</td><td>4006381333931</td><td>4006381333931</td><td>Válido</td></tr><tr><td>3</td><td>1.94503E+11</td><td></td><td>Faltan dígitos. Saca este código otra vez del origen</td></tr><tr><td>4</td><td>036000291453</td><td></td><td>Incorrecto: el último dígito debe ser 2, o hay otro dígito mal</td></tr><tr><td>5</td><td>DD1391-100</td><td></td><td>No es un código de barras: contiene otros caracteres</td></tr></tbody></table></div>
+<h2>Preguntas</h2>
+<h3>¿Por qué Excel quita el cero del principio?</h3>
+<p>Excel lee el código como un número, y un número no tiene ceros a la izquierda. El UPC 036000291452 se convierte en 36000291452. El último dígito se calcula con los demás, así que demuestra si el cero añadido es correcto.</p>
+<h3>¿Qué significa 1,94503E+11?</h3>
+<p>Con el formato General, Excel muestra así un número de más de 11 dígitos. En el archivo de Excel suele seguir el número completo: haz clic en la celda y mira la barra de fórmulas. Si ves todos los dígitos, pon la columna en formato Número con 0 decimales y cópiala otra vez.</p>
+<h3>¿Puedo recuperar el código de un CSV que contiene 1,94503E+11?</h3>
+<p>No. El archivo solo guarda los seis primeros dígitos, y muchos productos los comparten. Exporta la lista otra vez desde el origen o escanea los productos.</p>
+<h3>¿Qué fórmula añade los ceros en Excel?</h3>
+<p>=TEXTO(A1;&quot;0000000000000&quot;) escribe un EAN de 13 dígitos. Para un UPC usa 12 ceros. La fórmula rellena cualquier número corto, también uno incorrecto, así que comprueba después el último dígito.</p>
+<h3>¿Cómo evito que Excel cambie los códigos?</h3>
+<p>No abras el CSV con doble clic. Impórtalo con Datos, De texto/CSV y pon la columna como Texto. Microsoft 365 y Excel 2024 tienen además una opción que conserva los ceros a la izquierda.</p>
+<h3>¿Un código válido significa que el producto existe?</h3>
+<p>No. La comprobación solo demuestra que los dígitos encajan. Para ver el producto, busca el código en una base de datos.</p>
+<ul><li><a href="https://support.microsoft.com/es-es/office/keeping-leading-zeros-and-large-numbers-1bf7b935-36e1-4985-842f-5dfa51f85fe7">Ayuda de Microsoft: ceros iniciales y números grandes</a></li><li><a href="https://barcodes.gg/">Buscar unas zapatillas por su código de barras (en inglés)</a></li><li><a href="https://barcodes.gg/tools/check-digit-calculator">Calcular un dígito de control que falta (en inglés)</a></li><li><a href="https://barcodes.gg/tools/gtin-converter">Convertir UPC, EAN y GTIN (en inglés)</a></li><li><a href="https://disable-0001.github.io/sneaker-box-label-reader/es/">¿Qué significa el código de barras de la caja?</a></li></ul>
+</main>
+<footer><p>Hecho por <a href="https://barcodes.gg/">Barcodes.gg</a>, una base de datos de códigos de barras de zapatillas y streetwear. <a href="https://github.com/disable-0001/barcode-validator">GitHub</a></p></footer>
+<script type="module">
+import { form, list, reason } from "../list.js";
+const t = {"r":{"ok":"Válido","zeros":"Reparado con {n} al principio","upce":"UPC corto válido (UPC-E)","book":"Válido, número de un libro (ISBN)","magazine":"Válido, número de una revista (ISSN)","store":"Válido, pero solo para uso dentro de una tienda","coupon":"Válido, pero es un cupón o un vale","reserved":"Dígitos válidos, pero ninguna marca usa este prefijo","lost":"Faltan dígitos. Saca este código otra vez del origen","letters":"No es un código de barras: contiene otros caracteres","digit":"Incorrecto: el último dígito debe ser {digit}, o hay otro dígito mal","length":"Longitud incorrecta: {n} dígitos"},"zero":["1 cero","{n} ceros"],"sum":"{v} válidos, {f} reparados, {i} no válidos","copy":"Copiar la columna reparada","copied":"Copiado"}, f = document.getElementById("f"), $ = (id) => document.getElementById(id);
+let rows = [];
+const say = (r) => { const w = reason(r); return t.r[w.key].replace("{n}", w.key === "zeros" ? t.zero[w.n > 1 ? 1 : 0].replace("{n}", w.n) : w.n).replace("{digit}", w.digit); };
+function show() {
+  rows = list(f.in.value); const n = (s) => rows.filter((r) => r?.status === s).length;
+  $("sum").textContent = t.sum.replace("{v}", n("valid")).replace("{f}", n("fixed")).replace("{i}", n("invalid"));
+  $("rows").replaceChildren(...rows.flatMap((r, i) => { if (!r) return []; const tr = document.createElement("tr"); for (const x of [i + 1, r.input, form(r, f.size.value), say(r)]) tr.insertCell().textContent = x; return [tr]; }));
+}
+f.addEventListener("input", show); show();
+$("copy").addEventListener("click", async () => { await navigator.clipboard.writeText(rows.map((r) => (r ? form(r, f.size.value) : "")).join("\n")); $("copy").textContent = t.copied; setTimeout(() => ($("copy").textContent = t.copy), 1500); });
+</script>
+</body>
+</html>
