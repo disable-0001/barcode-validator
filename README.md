@@ -21,6 +21,22 @@ cd barcode-validator
 node cli.js < barcodes.txt > result.csv
 ```
 
+## In an AI assistant
+
+The skill [`check-barcodes`](skills/check-barcodes/SKILL.md) lets a coding assistant repair the barcode column of a CSV or Excel file with this script.
+
+Claude Code (also adds the free Barcodes.gg server that finds a sneaker by its barcode):
+
+```bash
+/plugin install check-barcodes --marketplace disable-0001/barcode-validator
+```
+
+Other agents that read `SKILL.md` files:
+
+```bash
+npx skills add disable-0001/barcode-validator
+```
+
 ## In your code
 
 Copy [`check.js`](check.js) and [`gs1.js`](gs1.js). They need no package.

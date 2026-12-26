@@ -1,0 +1,13 @@
+{
+  "name": "barcodes-gg",
+  "owner": { "name": "Barcodes.gg", "email": "mail@barcodes.gg" },
+  "metadata": { "description": "Barcode tools for Claude Code." },
+  "plugins": [
+    {
+      "name": "check-barcodes",
+      "source": "./",
+      "description": "Check and repair UPC, EAN, GTIN and ISBN lists: check digit, zeros that Excel removed, duplicates. Finds sneakers by barcode.",
+      "category": "productivity"
+    }
+  ]
+}

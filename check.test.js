@@ -1,6 +1,7 @@
 // The codes come from outside this repository: GS1, Wikipedia (UPC, EAN, ISBN) and printed products.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { check, checkAll, checkDigit, expandUpcE } from './check.js';
 
 const has = (input, want) => { const r = check(input); for (const [k, v] of Object.entries(want)) assert.equal(r[k], v, `${input} ${k}: ${JSON.stringify(r)}`); };
@@ -46,4 +47,7 @@ test('UPC-E expansion, all five patterns', () => {
 });
 test('duplicates match across UPC and EAN form', () => {
     assert.deepEqual(checkAll(['036000291452', '4006381333931', '0036000291452', '36000291452']).map((r) => r.duplicateOf), [null, null, 1, 1]);
+});
+test('the skill holds the same scripts as this repository', () => {
+    for (const f of ['check.js', 'gs1.js', 'cli.js']) assert.equal(readFileSync(new URL(`./skills/check-barcodes/scripts/${f}`, import.meta.url), 'utf8'), readFileSync(new URL(`./${f}`, import.meta.url), 'utf8'), f);
 });

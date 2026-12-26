@@ -1,0 +1,30 @@
+{
+  "name": "check-barcodes",
+  "version": "1.0.0",
+  "description": "Check and repair UPC, EAN, GTIN and ISBN lists: check digit, zeros that Excel removed, duplicates. Finds sneakers by barcode.",
+  "author": {
+    "name": "Barcodes.gg",
+    "email": "mail@barcodes.gg",
+    "url": "https://barcodes.gg"
+  },
+  "homepage": "https://barcodes.gg/tools/check-digit-calculator",
+  "repository": "https://github.com/disable-0001/barcode-validator",
+  "license": "MIT",
+  "keywords": [
+    "barcode",
+    "upc",
+    "ean",
+    "gtin",
+    "isbn",
+    "csv",
+    "excel",
+    "check digit"
+  ],
+  "mcpServers": {
+    "barcodes-gg": {
+      "type": "http",
+      "url": "https://barcodes.gg/mcp"
+    }
+  },
+  "privacyPolicyUrl": "https://barcodes.gg/legal/privacy"
+}
