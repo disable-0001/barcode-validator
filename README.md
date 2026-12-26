@@ -94,6 +94,7 @@ Put zeros in front until the code has 14 digits, and use that value as the key. 
 
 - A valid check digit does not prove that a product exists. It only shows that the digits agree.
 - The prefix shows the GS1 office that gave out the number, not the country where the product was made.
+- It does not read the other fields of a label. For the style code, size and country of a sneaker box, use the [label reader](https://github.com/disable-0001/sneaker-box-label-reader).
 - It does not look up products. For sneakers and streetwear, use the free [barcode lookup](https://barcodes.gg/sneaker-barcode-lookup) or the [API](https://barcodes.gg/sneaker-price-api).
 
 The prefix list comes from [GS1](https://www.gs1.org/standards/id-keys/company-prefix) (read on 26 December 2026).
